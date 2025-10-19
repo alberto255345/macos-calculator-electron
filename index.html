@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- >>> NOVO CONTÊINER COM RAIO DE BORDA DA "JANELA" <<< -->
+  <div class="window">
+    <!-- Barra de título custom com “semáforos” -->
+    <header class="titlebar">
+      <div class="traffic-lights">
+        <button class="traffic red" aria-label="Fechar" data-win="close"></button>
+        <button class="traffic yellow" aria-label="Minimizar" data-win="minimize"></button>
+        <button class="traffic green" aria-label="Maximizar" data-win="maximize"></button>
+      </div>
+      <div class="title" aria-hidden="true"></div>
+    </header>
+
+    <!-- Display -->
+    <main class="calculator">
+      <div class="display">
+        <div class="mini-history" id="miniHistory"></div>
+        <div class="value" id="displayValue">0</div>
+      </div>
+
+      <!-- Teclado colado nas bordas -->
+      <div class="keys">
+        <button class="key fn" data-action="clear" id="clearKey">AC</button>
+        <button class="key fn" data-action="sign">±</button>
+        <button class="key fn" data-action="percent">%</button>
+        <button class="key op" data-operator="÷">÷</button>
+
+        <button class="key" data-digit="7">7</button>
+        <button class="key" data-digit="8">8</button>
+        <button class="key" data-digit="9">9</button>
+        <button class="key op" data-operator="×">×</button>
+
+        <button class="key" data-digit="4">4</button>
+        <button class="key" data-digit="5">5</button>
+        <button class="key" data-digit="6">6</button>
+        <button class="key op" data-operator="−">−</button>
+
+        <button class="key" data-digit="1">1</button>
+        <button class="key" data-digit="2">2</button>
+        <button class="key" data-digit="3">3</button>
+        <button class="key op" data-operator="+">+</button>
+
+        <button class="key zero" data-digit="0">0</button>
+        <button class="key" data-action="decimal">,</button>
+        <button class="key eq" data-action="equals">=</button>
+      </div>
+    </main>
+  </div>
+  <!-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ -->
+
+  <script src="renderer.js"></script>
+</body>
+</html>
